@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رەنوو ستۆر | Ranu Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+            padding-bottom: 120px;
+        }
+
+        header {
+            background-color: #1e293b;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+
+        nav {
+            background-color: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .category-btn {
+            background-color: #e2e8f0;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* بەشی کۆنترۆڵ پانێڵ (زیادکردنی بەرهەم) */
+        .admin-panel {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 2px dashed #0284c7;
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 15px;
+            color: #0284c7;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-add {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* کارتی بەرهەمەکان */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-tag {
+            font-size: 12px;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* بەشی سەبەتەی کڕین و پارەدان (Cart & Payment Bar) */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e293b;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1000px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .payment-selection {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #334155;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .payment-selection select {
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>رەنوو ستۆر (Ranu Store)</h1>
+        <p>بەخێربێن بۆ سەکۆی فەرمیی ڕەنوو ستۆر</p>
+    </header>
+
+    <!-- بەشەکان -->
+    <nav id="categories">
+        <button class="category-btn active" onclick="filterCategory('هەموو')">هەموو بەشەکان</button>
+        <button class="category-btn" onclick="filterCategory('جل و بەرگ')">جل و بەرگ</button>
+        <button class="category-btn" onclick="filterCategory('ئێکسیسواراتی ژنان')">ئێکسیسواراتی ژنان</button>
+        <button class="category-btn" onclick="filterCategory('ئێکسیسواراتی مناڵان')">ئێکسیسواراتی مناڵان</button>
+        <button class="category-btn" onclick="filterCategory('ئێکسیسواراتی پیاوان')">ئێکسیسواراتی پیاوان</button>
+        <button class="category-btn" onclick="filterCategory('شتومەکی ئەلیکترۆنی')">شتومەکی ئەلیکترۆنی</button>
+        <button class="category-btn" onclick="filterCategory('بابەتەکانی مۆبایل')">بابەتەکانی مۆبایل</button>
+    </nav>
+
+    <div class="container">
+        <!-- بەشی کۆنترۆڵی خاوەن ستۆر (Admin) -->
+        <div class="admin-panel">
+            <h3>➕ زیادکردنی بەرهەمی نوێ (تایبەت بە بەڕێوەبەر)</h3>
+            <div class="form-group">
+                <input type="text" id="pName" placeholder="ناوی بەرهەم">
+                <input type="number" id="pPrice" placeholder="نرخ ($)">
+                <select id="pCategory">
+                    <option value="جل و بەرگ">جل و بەرگ</option>
+                    <option value="ئێکسیسواراتی ژنان">ئێکسیسواراتی ژنان</option>
+                    <option value="ئێکسیسواراتی مناڵان">ئێکسیسواراتی مناڵان</option>
+                    <option value="ئێکسیسواراتی پیاوان">ئێکسیسواراتی پیاوان</option>
+                    <option value="شتومەکی ئەلیکترۆنی">شتومەکی ئەلیکترۆنی</option>
+                    <option value="بابەتەکانی مۆبایل">بابەتەکانی مۆبایل</option>
+                </select>
+                <button class="btn-add" onclick="addProduct()">زیادکردن</button>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 15px;">بەرهەمەکان</h2>
+        <div class="product-grid" id="productGrid">
+            <!-- بەرهەمەکان لێرە نیشان دەدرێن -->
+        </div>
+    </div>
+
+    <!-- بەشی سەبەتە و هەڵبژاردنی ڕێگەی پارەدان -->
+    <div class="cart-bar">
+        <div class="cart-summary">
+            <div>
+                <span>کۆی بەرهەم: </span><strong id="cartCount">0</strong> | 
+                <span>کۆی نرخ: </span><strong id="cartTotal">$0</strong>
+            </div>
+
+            <!-- ڕێگاکانی پارەدان -->
+            <div class="payment-selection">
+                <label for="paymentMethod">💳 ڕێگای پارەدان:</label>
+                <select id="paymentMethod">
+                    <option value="پارەدان لە کاتی وەرگرتن (کاش)">💵 پارەدان لە کاتی وەرگرتن (کاش)</option>
+                    <option value="FIB (First Iraqi Bank)">🏦 FIB (First Iraqi Bank)</option>
+                    <option value="FastPay">📱 FastPay</option>
+                    <option value="ZainCash">📲 ZainCash</option>
+                    <option value="Qi Card / VisaCard">💳 Qi Card / VisaCard</option>
+                </select>
+            </div>
+
+            <button class="whatsapp-btn" onclick="sendToWhatsApp()">📲 ناردنی داواکاری بۆ واتسئاپ</button>
+        </div>
+    </div>
+
+    <script>
+        // ژمارەی واتسئاپەکەت لێرەدا بنووسە
+        const MY_WHATSAPP_NUMBER = "9647500000000";
+
+        let products = [
+            { id: 1, name: "کەڤەری مۆبایل", price: 12, category: "بابەتەکانی مۆبایل" },
+            { id: 2, name: "ساعەتی دەستی پیاوان", price: 45, category: "ئێکسیسواراتی پیاوان" },
+            { id: 3, name: "مستیلەی ژنانە", price: 18, category: "ئێکسیسواراتی ژنان" }
+        ];
+
+        let cart = [];
+
+        function renderProducts(itemsToDisplay = products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            itemsToDisplay.forEach(item => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div>
+                            <span class="product-tag">${item.category}</span>
+                            <h3 class="product-title">${item.name}</h3>
+                            <div class="product-price">$${item.price}</div>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('${item.name}', ${item.price})">
+                            زیادکردن بۆ سەبەتە 🛒
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function addProduct() {
+            const name = document.getElementById('pName').value;
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const category = document.getElementById('pCategory').value;
+
+            if (name && price) {
+                const newProduct = { id: Date.now(), name, price, category };
+                products.push(newProduct);
+                renderProducts();
+                
+                document.getElementById('pName').value = '';
+                document.getElementById('pPrice').value = '';
+                alert('بەرهەمەکە بە سەرکەوتوویی زیادکرا!');
+            } else {
+                alert('تکایە ناوی بەرهەم و نرخ بنووسە!');
+            }
+        }
+
+        function filterCategory(catName) {
+            if (catName === 'هەموو') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === catName);
+                renderProducts(filtered);
+            }
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartTotal').innerText = `$${total}`;
+        }
+
+        function sendToWhatsApp() {
+            if (cart.length === 0) {
+                alert("سەبەتەکەت بەتاڵە! تکایە پێشتر بەرهەمێک هەڵبژێرە.");
+                return;
+            }
+
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            let message = "سڵاو رەنوو ستۆر، دەمەوێت ئەم بەرهەمانە داوا بپۆشم:\n\n";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - $${item.price}\n`;
+                total += item.price;
+            });
+
+            message += `\n💰 کۆی گشتی نرخ: $${total}\n`;
+            message += `💳 ڕێگای پارەدان: ${paymentMethod}\n\n`;
+            message += "تکایە زانیاری و ژمارەی حیسابەکەتانم بۆ بنێرن بۆ ئه‌نجامدانی پارەدان.";
+
+            const url = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
