@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranu Store | Premium E-Commerce</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --accent-green: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding-bottom: 120px;
+        }
+
+        header {
+            background-color: var(--bg-dark);
+            color: #fff;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            color: #38bdf8;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Categories Navigation */
+        nav {
+            background-color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .category-btn {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .category-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Admin Add Product Panel */
+        .admin-panel {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px dashed var(--primary);
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 16px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .form-grid input, .form-grid select {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-grid input:focus, .form-grid select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-add {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            grid-column: span 1;
+        }
+
+        .btn-add:hover {
+            background-color: #15803d;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #f1f5f9;
+        }
+
+        .product-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-tag {
+            font-size: 0.75rem;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 12px;
+            align-self: flex-start;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            color: var(--accent-green);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Cart Footer Bar */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 16px 24px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cart-info {
+            font-size: 1rem;
+        }
+
+        .cart-info strong {
+            color: #38bdf8;
+        }
+
+        .payment-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-selector select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            background-color: #334155;
+            color: #fff;
+            outline: none;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1eb854;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ranu Store</h1>
+        <p>Your One-Stop Shop for Clothing, Accessories & Electronics</p>
+    </header>
+
+    <!-- Categories Navigation -->
+    <nav>
+        <button class="category-btn active" onclick="filterCategory('All')">All</button>
+        <button class="category-btn" onclick="filterCategory('Clothing')">Clothing</button>
+        <button class="category-btn" onclick="filterCategory('Women\'s Accessories')">Women's Accessories</button>
+        <button class="category-btn" onclick="filterCategory('Kids\' Accessories')">Kids' Accessories</button>
+        <button class="category-btn" onclick="filterCategory('Men\'s Accessories')">Men's Accessories</button>
+        <button class="category-btn" onclick="filterCategory('Electronics')">Electronics</button>
+        <button class="category-btn" onclick="filterCategory('Mobile Items')">Mobile Items</button>
+    </nav>
+
+    <div class="container">
+        <!-- Admin Panel for Adding Products -->
+        <div class="admin-panel">
+            <h3>➕ Add New Product (Admin)</h3>
+            <div class="form-grid">
+                <input type="text" id="pName" placeholder="Product Title">
+                <input type="number" id="pPrice" placeholder="Price ($)">
+                <input type="text" id="pImg" placeholder="Image URL (e.g. https://...)">
+                <select id="pCategory">
+                    <option value="Clothing">Clothing</option>
+                    <option value="Women's Accessories">Women's Accessories</option>
+                    <option value="Kids' Accessories">Kids' Accessories</option>
+                    <option value="Men's Accessories">Men's Accessories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mobile Items">Mobile Items</option>
+                </select>
+                <button class="btn-add" onclick="addProduct()">Add Product</button>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 20px;">Featured Products</h2>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <!-- Floating Checkout Bar -->
+    <div class="cart-bar">
+        <div class="cart-container">
+            <div class="cart-info">
+                Items: <strong id="cartCount">0</strong> | Total: <strong id="cartTotal">$0</strong>
+            </div>
+
+            <div class="payment-selector">
+                <label for="paymentMethod">Payment:</label>
+                <select id="paymentMethod">
+                    <option value="Cash on Delivery">💵 Cash on Delivery</option>
+                    <option value="FIB (First Iraqi Bank)">🏦 FIB (First Iraqi Bank)</option>
+                    <option value="FastPay">📱 FastPay</option>
+                    <option value="ZainCash">📲 ZainCash</option>
+                    <option value="Qi Card / VisaCard">💳 Qi Card / VisaCard</option>
+                </select>
+            </div>
+
+            <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+                📲 Order via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ژمارەی واتسئاپی تۆ بە ڕێکخراوی
+        const MY_WHATSAPP_NUMBER = "9647701097909";
+
+        // Initial Product Inventory
+        let products = [
+            { 
+                id: 1, 
+                name: "Smartphone Case", 
+                price: 12, 
+                category: "Mobile Items",
+                image: "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&auto=format&fit=crop"
+            },
+            { 
+                id: 2, 
+                name: "Men's Luxury Watch", 
+                price: 45, 
+                category: "Men's Accessories",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop"
+            },
+            { 
+                id: 3, 
+                name: "Women's Gold Ring", 
+                price: 18, 
+                category: "Women's Accessories",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&auto=format&fit=crop"
+            },
+            { 
+                id: 4, 
+                name: "Wireless Earbuds", 
+                price: 29, 
+                category: "Electronics",
+                image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&auto=format&fit=crop"
+            }
+        ];
+
+        let cart = [];
+
+        function renderProducts(itemsToDisplay = products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            itemsToDisplay.forEach(item => {
+                const imgSrc = item.image ? item.image : "https://via.placeholder.com/200?text=No+Image";
+
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${imgSrc}" alt="${item.name}" class="product-img">
+                        <div class="product-info">
+                            <span class="product-tag">${item.category}</span>
+                            <h3 class="product-title">${item.name}</h3>
+                            <div class="product-price">$${item.price}</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('${item.name}', ${item.price})">
+                                Add to Cart 🛒
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addProduct() {
+            const name = document.getElementById('pName').value.trim();
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const image = document.getElementById('pImg').value.trim();
+            const category = document.getElementById('pCategory').value;
+
+            if (name && price) {
+                const newProduct = { 
+                    id: Date.now(), 
+                    name, 
+                    price, 
+                    category,
+                    image: image || "https://via.placeholder.com/200?text=Product"
+                };
+                products.push(newProduct);
+                renderProducts();
+                
+                document.getElementById('pName').value = '';
+                document.getElementById('pPrice').value = '';
+                document.getElementById('pImg').value = '';
+                alert('Product added successfully!');
+            } else {
+                alert('Please enter a valid product name and price.');
+            }
+        }
+
+        function filterCategory(catName) {
+            const btns = document.querySelectorAll('.category-btn');
+            btns.forEach(btn => {
+                if(btn.innerText.includes(catName) || (catName === 'All' && btn.innerText === 'All')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            if (catName === 'All') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === catName);
+                renderProducts(filtered);
+            }
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartTotal').innerText = `$${total}`;
+        }
+
+        function sendToWhatsApp() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Add products first.");
+                return;
+            }
+
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            let message = "Hello Ranu Store, I would like to place an order:\n\n";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - $${item.price}\n`;
+                total += item.price;
+            });
+
+            message += `\n💰 Total Price: $${total}\n`;
+            message += `💳 Payment Method: ${paymentMethod}\n\n`;
+            message += "Please confirm delivery details.";
+
+            const url = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
